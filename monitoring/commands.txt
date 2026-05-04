@@ -1,0 +1,28 @@
+# Monitoring Setup and Commands Guide
+
+## 1. Enable Metrics Server in Minikube
+To monitor CPU and memory usage of your nodes and pods, you need the Kubernetes metrics-server. Minikube provides this as a built-in addon.
+
+Enable the addon:
+minikube addons enable metrics-server
+
+Verify the metrics-server is running:
+kubectl get pods -n kube-system | grep metrics-server
+
+## 2. Check Node and Pod Metrics
+Once the metrics-server is up and running (it may take a minute to collect data), you can check resource usage.
+
+To check resource usage of the Kubernetes nodes:
+kubectl top nodes
+
+To check resource usage of the deployed pods:
+kubectl top pods
+
+## 3. Kubernetes Dashboard (Optional but Recommended)
+Minikube also comes with a web-based dashboard that provides a great visual overview of your cluster, including CPU/Memory graphs.
+
+Enable the dashboard addon:
+minikube addons enable dashboard
+
+Open the dashboard in your browser:
+minikube dashboard

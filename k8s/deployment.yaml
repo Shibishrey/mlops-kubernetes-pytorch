@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pytorch-mlops-deployment
+  labels:
+    app: pytorch-mlops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pytorch-mlops
+  template:
+    metadata:
+      labels:
+        app: pytorch-mlops
+    spec:
+      containers:
+      - name: pytorch-container
+        image: pytorch-mlops-app:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+            # Uncomment the line below to request GPU resources if available
+            # nvidia.com/gpu: 1
